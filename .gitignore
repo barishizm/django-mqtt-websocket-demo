@@ -1,0 +1,20 @@
+# virtual environments
+venv/
+venv_mac/
+.venv/
+
+# python
+__pycache__/
+*.pyc
+
+# local run logs and scratch output
+run_logs/
+task2_api_mqtt/run_stdout.json
+
+# development TLS certificate and private key (generate with tools/make_cert.sh)
+tools/certs/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,20 @@
+{% extends "demo/base.html" %}
+{% block content %}
+<h1>Live MQTT messages</h1>
+<p>Broker <code>{{ host }}:{{ port }}</code>, topic <code>{{ topic }}</code>. Publish from MQTTX and the message appears below (and in the server console).</p>
+<p>Status: <b id="status">connecting…</b></p>
+<div id="log"></div>
+<script>
+const log = document.getElementById("log"), status = document.getElementById("status");
+const esc = (s) => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const proto = location.protocol === "https:" ? "wss" : "ws";
+const ws = new WebSocket(`${proto}://${location.host}/ws/mqtt/`);
+ws.onopen = () => status.textContent = "connected";
+ws.onclose = () => status.textContent = "closed";
+ws.onmessage = (e) => {
+  const m = JSON.parse(e.data);
+  log.innerHTML += `${esc(m.time)} <b>${esc(m.topic)}</b> → ${esc(m.payload)}<br>`;
+  log.scrollTop = log.scrollHeight;
+};
+</script>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "demo/base.html" %}
+{% block content %}
+<h1>WebSocket echo demo</h1>
+<p>Status: <b id="status">connecting…</b> (open this page in two tabs to see broadcasts)</p>
+<form id="f"><input id="text" placeholder="type a message" autocomplete="off" size="40"> <button>Send</button></form>
+<div id="log"></div>
+<script>
+const log = document.getElementById("log"), status = document.getElementById("status");
+const add = (t) => { log.innerHTML += t + "<br>"; log.scrollTop = log.scrollHeight; };
+const proto = location.protocol === "https:" ? "wss" : "ws";
+const ws = new WebSocket(`${proto}://${location.host}/ws/echo/`);
+ws.onopen = () => status.textContent = "connected";
+ws.onclose = () => status.textContent = "closed";
+ws.onmessage = (e) => { const m = JSON.parse(e.data); add(`<b>${m.type}</b>: ${m.text}`); };
+document.getElementById("f").onsubmit = (e) => {
+  e.preventDefault();
+  const i = document.getElementById("text");
+  if (i.value) ws.send(JSON.stringify({text: i.value}));
+  i.value = "";
+};
+</script>
+{% endblock %}

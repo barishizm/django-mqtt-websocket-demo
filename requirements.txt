@@ -1,0 +1,7 @@
+Django>=5.0
+channels>=4.0
+daphne>=4.0
+paho-mqtt>=2.0
+requests>=2.31
+amqtt>=0.11      # only for the local test broker (tools/run_broker.py)
+websockets>=12   # only for automated WebSocket testing
